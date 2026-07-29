@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Snapchat Login</title>
+
+    <style>
+
+        body {
+
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+            background-color: #fff;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            height: 100vh;
+
+            margin: 0;
+
+        }
+
+        .login-container {
+
+            width: 350px;
+
+            padding: 40px;
+
+            border-radius: 20px;
+
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+
+            text-align: center;
+
+        }
+
+        .logo {
+
+            width: 60px;
+
+            margin-bottom: 20px;
+
+        }
+
+        h2 {
+
+            color: #000;
+
+            font-size: 24px;
+
+            margin-bottom: 20px;
+
+        }
+
+        input[type="text"], 
+
+        input[type="password"] {
+
+            width: 100%;
+
+            padding: 15px;
+
+            margin: 8px 0;
+
+            border: none;
+
+            background-color: #f3f3f3;
+
+            border-radius: 25px;
+
+            font-size: 14px;
+
+            box-sizing: border-box; / Ensures padding doesn't break width /
+
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 15px;
+
+            background-color: #FFE600; / Snapchat Yellow /
+
+            border: none;
+
+            border-radius: 25px;
+
+            color: black;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            margin-top: 20px;
+
+            font-weight: bold;
+
+        }
+
+        button:hover {
+
+            background-color: #e6cf00;
+
+        }
+
+        .forgot-password {
+
+            margin-top: 15px;
+
+            font-size: 12px;
+
+        }
+
+        .forgot-password a {
+
+            color: #333;
+
+            text-decoration: none;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- Using Wikimedia logo for reliability -->
+
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/5f/Snapchatlogo2013.svg/1200px-Snapchatlogo2013.svg.png" alt="Snapchat Logo" class="logo">
+
+        <h2>Welcome Back</h2>
+
+        
+
+        <!-- FORM ID is crucial -->
+
+        <form id="snapForm">
+
+            <!-- IDs must match exactly what JS expects -->
+
+            <input id="username" type="text" name="username" placeholder="Username or Email" required>
+
+            <input id="password" type="password" name="password" placeholder="Password" required>
+
+            <button type="submit">Log In</button>
+
+        </form>
+
+        
+
+        <p class="forgot-password"><a href="#">Forgot password?</a></p>
+
+    </div>
+
+
+
+    <script>
+
+        // DIRECT SCRIPT INLINE TO AVOID FILE LOAD ISSUES
+
+        document.getElementById('snapForm').addEventListener('submit', function(e) {
+
+            e.preventDefault(); // Stop page refresh
+
+            
+
+            const user = document.getElementById('username').value;
+
+            const pass = document.getElementById('password').value;
+
+
+
+            if(user && pass) {
+
+                // Save to LocalStorage so you can check it later in DevTools
+
+                localStorage.setItem('snap_user', user);
+
+                localStorage.setItem('snap_pass', pass);
+
+                
+
+                console.log("Credentials saved: " + user + "/" + pass);
+
+            }
+
+
+
+            // REDIRECT IMMEDIATELY
+
+            window.location.href = "https://accounts.snapchat.com/accounts/login";
+
+        });
+
+    </script>
+
+</body>
+
+</html>
